@@ -256,6 +256,7 @@ a { color: inherit; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 20px; }
 .foot a { text-decoration: none; color: var(--ink); }
 .foot a:hover { text-decoration: underline; }
+.foot__legal a { text-decoration: underline; text-underline-offset: 2px; }
 .foot__legal { margin-left: auto; color: var(--muted); }
 .page-foot { padding-bottom: 40px; }
 .close__band .foot { border-top-color: rgb(255 255 255 / 0.12); color: #eaeaea; }
