@@ -22,34 +22,41 @@
 
   <main id="main" class="doc container">
     <h1>Privacy policy</h1>
-    <p class="doc__meta">Effective 24 November 2026</p>
+    <p class="doc__meta">Effective 30 November 2026</p>
 
     <p class="lead">Capture keeps what you capture on your Mac. It has no account, no analytics and no ads, and it sends nothing to us.</p>
 
     <h2>What Capture stores, and where</h2>
     <ul>
-      <li><strong>Your captures.</strong> Notes, screenshots, screen recordings, the text read from screenshots and recording transcripts are saved in <span class="measured">~/Documents/Capture</span>. If you pick a folder for screenshots, they are saved there instead.</li>
-      <li><strong>Recordings you share to Claude.</strong> A copy of the video, six still frames and the transcript are saved in <span class="measured">~/Documents/Capture/shared</span>.</li>
-      <li><strong>Settings.</strong> The screenshot folder you picked, your recent folders and whether Capture opens at login are kept in Capture’s preferences on your Mac.</li>
+      <li><strong>Your captures.</strong> Notes, screenshots, screen recordings, the text read from screenshots, recording transcripts and the colors you pick (as hex values) are saved in <span class="measured">~/Documents/Capture</span>. If you pick a folder for screenshots, they are saved there instead.</li>
+      <li><strong>What you share to Claude.</strong> Each share gets its own folder in <span class="measured">~/Documents/Capture/shared</span>: a copy of each screenshot, or for a recording a copy of the video, six still frames and the transcript, plus one image joining several for a Claude chat. A line in <span class="measured">~/Documents/Capture/shares.jsonl</span> records when you shared, which capture and where it went.</li>
+      <li><strong>Settings.</strong> The screenshot folder you picked, your recent folders, the mode the bar opens in, your last 20 picked colors, the dashboard’s window size and whether Capture opens at login are kept in Capture’s preferences on your Mac.</li>
     </ul>
     <p>You can open, move or delete any of these files in Finder at any time. Deleting the app does not delete your Documents folder.</p>
 
     <h2>Permissions, and when they are used</h2>
     <ul>
-      <li><strong>Screen Recording:</strong> only when you drag over an area or start a recording.</li>
+      <li><strong>Screen Recording:</strong> only when you drag over an area, start a recording, or pick colors in Inspect mode, where the magnifier reads the pixels around the pointer. Nothing is kept until you click to pick a color.</li>
       <li><strong>Microphone:</strong> only while the mic button is on or a recording is running.</li>
       <li><strong>Speech Recognition:</strong> to turn your voice into text with Apple’s speech engine, which runs on your Mac.</li>
+      <li><strong>Accessibility:</strong> only in Inspect mode, to read the font of the text under the pointer. The text itself is not kept, and nothing read this way is stored.</li>
     </ul>
     <p>Text in screenshots is read on your Mac with Apple’s Vision framework. Capture also uses macOS to open at login, which you can turn off from its menu bar icon.</p>
 
     <h2>What leaves your Mac</h2>
     <p>Capture itself sends nothing over the internet. It has no servers, no sign-in, no analytics, no crash reporting and no advertising, and it does not write what you capture into the system log.</p>
-    <p><strong>Sharing to Claude happens only when you ask.</strong> When you click Claude on a recording and pick where it goes, Capture copies a message to your clipboard and opens the Claude app. Anything you then send in Claude is handled by Anthropic under <a class="link" href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a>.</p>
+    <p><strong>Sharing to Claude happens only when you ask.</strong> When you click Claude on a screenshot, a recording or a saved capture and pick where it goes, Capture writes the share folder, opens the Claude app with a message ready to send (typed in, or on your clipboard to paste) and, for a new chat, puts the image on your clipboard. Nothing is sent until you send it in Claude. A new Cowork task is given the share folder, and Claude asks before reading it. Anything you send in Claude is handled by Anthropic under <a class="link" href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a>.</p>
     <p>To list your recent Claude Code sessions, Capture reads each session’s title, project folder and last-used time from the Claude app’s files on your Mac. It does not read your conversations, and it sends none of this anywhere.</p>
     <p>The speech and text features are part of macOS, which <a class="link" href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a> covers.</p>
 
+    <h2 id="waitlist">This website, the download and the waitlist</h2>
+    <p>The beta download is a file in a GitHub Release, so GitHub serves it and sees the download as any web host does. Capture itself does not check for updates or report that it was installed.</p>
+    <p>The waitlist is not open yet. When it is, joining sends your email address to <a class="link" href="https://buttondown.com">Buttondown</a>, the newsletter service that keeps the list. It is used for one email when Capture launches, and for the confirmation email Buttondown may send first. It is not sold or shared.</p>
+    <p>Every email has an unsubscribe link. To be removed without one, <a class="link" href="https://github.com/akashdevkumar/capture-site/issues">open an issue on GitHub</a>. Buttondown handles your address under <a class="link" href="https://buttondown.com/legal/privacy">Buttondown’s privacy policy</a>.</p>
+    <p>This website has no analytics and sets no cookies. It is hosted on GitHub Pages and loads its fonts from Google Fonts and its animation script from jsDelivr, so those services see your visit as any web host does; see <a class="link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+
     <h2>Children</h2>
-    <p>Capture is not directed at children, and it collects no personal information from anyone.</p>
+    <p>Capture is not directed at children. The app collects no personal information from anyone, and the waitlist keeps only the email address you enter.</p>
 
     <h2>Changes</h2>
     <p>If a future version of Capture sends anything off your Mac, this page will say so before that version is released, and the date above will change.</p>
@@ -58,8 +65,8 @@
     <p>Questions about privacy: <a class="link" href="https://github.com/akashdevkumar/capture-site/issues">open an issue on GitHub</a>. Capture is made by Akash Gidde.</p>
   </main>
 
-  <footer class="foot">
-    <div class="container foot__row">
+  <footer class="page-foot">
+    <div class="container foot">
       <p class="foot__mark">Capture</p>
       <nav aria-label="Footer">
         <a href="./">Home</a>

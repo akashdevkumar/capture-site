@@ -11,6 +11,15 @@ if (nav && !nav.closest(".doc-head")) {
   window.addEventListener("scroll", update, { passive: true });
 }
 
+// The waitlist form posts to Buttondown in a new tab; say where to finish. Plain DOM, so it works without Motion.
+const waitlist = document.getElementById("waitlist");
+const waitlistNote = document.getElementById("waitlist-note");
+if (waitlist && waitlistNote) {
+  waitlist.addEventListener("submit", () => {
+    waitlistNote.textContent = "Almost done: finish in the Buttondown tab, then confirm from your inbox.";
+  });
+}
+
 // If Motion has not loaded in 2.5 s, show everything as it is.
 const fallback = setTimeout(() => { root.classList.remove("motion"); reveal(); }, 2500);
 
