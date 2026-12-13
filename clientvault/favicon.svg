@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>ClientVault</title><g transform="translate(-19.74 -20.35) scale(1.159)">
+  
+  <!-- Heavier ring (radii 106 and 66) and a 60 by 80 document with a 15-unit gap to the ring, so both survive at 16 px. -->
+  <path fill="#0C0A09" d="M217.95 53.05 A106 106 0 1 0 217.95 202.95 L189.67 174.67 A66 66 0 1 1 189.67 81.33 Z"/>
+  <path fill="#0C0A09" d="M115 88 H153 L175 110 V168 H115 Z"/>
+</g></svg>

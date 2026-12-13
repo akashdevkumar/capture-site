@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClientVault for Mac</title>
+  <meta name="description" content="ClientVault watches your Downloads and Desktop, reads each invoice, payment and contract on your Mac, and shows who owes you what.">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#F5F5F5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Page">
+    <div class="container nav__inner">
+      <a class="wordmark" href="#top"><img src="images/clientvault-logo.svg" alt="ClientVault" width="122" height="40"></a>
+      <div class="nav__links">
+        <a href="#how">How it works</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <a class="btn btn--ink btn--small" href="#get">Get the beta</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container" id="main">
+      <h1>Every invoice, payment and contract, filed by client.</h1>
+      <p class="lead">ClientVault watches your Downloads and Desktop, reads each business document on your Mac, and shows who owes you what.</p>
+      <div class="actions">
+        <a class="btn btn--ink" href="#get">Get the free beta</a>
+        <a class="btn btn--outline" href="#how">How it works</a>
+      </div>
+    </div>
+    <figure class="container shot shot--hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="window">
+        <div class="window__bar" aria-hidden="true"><span></span><span></span><span></span><b>ClientVault</b></div>
+        <picture>
+          <source media="(max-width: 640px)" srcset="images/money-board-phone.png" width="492" height="470">
+          <img src="images/money-board.png" width="1280" height="500" alt="ClientVault's Money screen: totals invoiced and received, each in its own currency, above a list of four invoices with their client, number and amount.">
+        </picture>
+      </div>
+      <figcaption>The Money screen, reading ten sample documents.</figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section class="section container" id="how" aria-labelledby="how-title">
+      <h2 class="label" id="how-title">How it works</h2>
+      <ol class="steps">
+        <li class="card step">
+          <span class="step__n">01</span>
+          <h3>Drop files where you already do</h3>
+          <p>Invoices, receipts, payment screenshots, contracts and scans, straight from your browser or email.</p>
+        </li>
+        <li class="card step">
+          <span class="step__n">02</span>
+          <h3>Confirm the client once</h3>
+          <p>ClientVault suggests who each file belongs to and learns your clients and the other names they go by.</p>
+        </li>
+        <li class="card step">
+          <span class="step__n">03</span>
+          <h3>See what is paid and what is late</h3>
+          <p>Payments are matched to invoices, with any fees shown.</p>
+          <p aria-hidden="true"><span class="status status--paid">Paid</span><span class="status status--late">Past due</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section container feature" aria-labelledby="client-title">
+      <figure class="shot">
+        <div class="window">
+          <div class="window__bar" aria-hidden="true"><span></span><span></span><span></span><b>Acme Corp</b></div>
+          <picture>
+            <source media="(max-width: 640px)" srcset="images/client-page-phone.png" width="492" height="452">
+            <img src="images/client-page.png" width="1280" height="440" loading="lazy" alt="A client page for Acme Corp: USD 1,200.00 invoiced and USD 1,152.40 received, then a timeline of a Wise payment that pays invoice INV-2026-042, a PayPal record marked as a possible duplicate, and the invoice marked Paid with USD 47.60 less, likely fees.">
+          </picture>
+        </div>
+      </figure>
+      <div class="feature__text">
+        <h2 class="label" id="client-title">Client timeline</h2>
+        <p class="feature__line">One page per client: invoiced, received and past due, and every file in order.</p>
+        <p class="muted">When the same payment arrives twice, as a PayPal email and a bank screenshot, it is counted once.</p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="export-title">
+      <div class="dark">
+        <div>
+          <h2 class="label label--light" id="export-title">Accountant export</h2>
+          <p class="dark__line">One folder for your accountant.</p>
+          <p class="dark__text">A spreadsheet and renamed copies of every invoice, receipt and payment for a month, a quarter or the April-to-March financial year. Your original files stay where they are.</p>
+        </div>
+        <div class="folder" aria-label="Example export folder">
+          <p class="folder__name">ClientVault export 2026-11-01 to 2026-11-30</p>
+          <ul>
+            <li>summary.csv</li>
+            <li>2026-11-03 Invoice Acme Corp.pdf</li>
+            <li>2026-11-15 Receipt Figma, Inc.pdf</li>
+            <li>2026-11-24 Payment Acme Corp.png</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="privacy" aria-labelledby="privacy-title">
+      <h2 class="label" id="privacy-title">Privacy</h2>
+      <ul class="facts">
+        <li class="card fact">
+          <h3>Read on your Mac</h3>
+          <p>Apple's on-device model and text recognition. Nothing is uploaded.</p>
+        </li>
+        <li class="card fact">
+          <h3>Your files stay where they are</h3>
+          <p>It reads from your Downloads and Desktop, or folders you choose, and never moves them.</p>
+        </li>
+        <li class="card fact">
+          <h3>No account</h3>
+          <p>Open the app and start filing. <a class="link" href="privacy.html">Privacy policy</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section container" id="get" aria-labelledby="get-title">
+      <h2 class="label" id="get-title">Free beta</h2>
+      <div class="card price">
+        <div class="glow glow--soft" aria-hidden="true"></div>
+        <div class="price__main">
+          <p class="price__figure">Free while it's in beta</p>
+          <p class="price__normal">ClientVault will be a subscription when it launches: $12 a month or $99 a year. The beta costs nothing and needs no account.</p>
+          <a class="btn btn--ink download" href="https://github.com/akashdevkumar/capture-site/releases/download/clientvault-v0.1-beta/ClientVault-beta.zip">Download ClientVault beta</a>
+          <p class="small muted download__size">Version 0.1, .zip, under 1 MB</p>
+          <p class="on-phone">On your phone? Open this page on your Mac to install it.</p>
+          <ul class="needs">
+            <li>A Mac with Apple silicon and macOS 26 or later</li>
+            <li>Apple Intelligence turned on, because that is what reads your documents</li>
+          </ul>
+        </div>
+        <div class="price__join">
+          <h3 class="install__title">Opening it the first time</h3>
+          <ol class="install">
+            <li>Open the zip and drag ClientVault into your Applications folder.</li>
+            <li>Open ClientVault. The beta is not notarized by Apple yet, so macOS stops it the first time. Click Done.</li>
+            <li>Go to System Settings, then Privacy &amp; Security. Near the bottom, next to the line about ClientVault, click Open Anyway and confirm.</li>
+            <li>Click Watch These Folders, and allow access when macOS asks. The first read takes about a minute.</li>
+          </ol>
+        </div>
+        <p class="price__note">It's a beta, so check the amounts it reads before you rely on them. Found a problem? <a class="link" href="https://github.com/akashdevkumar/capture-site/issues">Open an issue on GitHub</a>. Issues are public, so please don't attach real invoices.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>ClientVault, for macOS 26 or later.</p>
+      <p><a href="privacy.html">Privacy</a> <a href="https://github.com/akashdevkumar/capture-site/issues">Contact</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

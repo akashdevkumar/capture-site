@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClientVault privacy</title>
+  <meta name="description" content="What ClientVault reads, where it keeps it, and what leaves your Mac: nothing.">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#F5F5F5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Page">
+    <div class="container nav__inner">
+      <a class="wordmark" href="index.html"><img src="images/clientvault-logo.svg" alt="ClientVault" width="122" height="40"></a>
+      <a class="btn btn--ink btn--small" href="index.html#get">Get the beta</a>
+    </div>
+  </nav>
+
+  <main class="container prose">
+    <h1>Privacy</h1>
+    <p class="muted">Last updated 14 December 2026.</p>
+
+    <h2>What the app reads</h2>
+    <p>ClientVault reads the files in the folders you choose to watch, such as Downloads and Desktop.
+    It only reads PDFs, text files and images, and it never moves, renames or changes them.</p>
+    <p>Text is read with Apple's on-device text recognition, and the facts in it (type, amount, dates, invoice number and names) are picked out by Apple's on-device model.
+    Both run on your Mac; ClientVault has no network code and sends nothing anywhere.</p>
+
+    <h2>What it keeps</h2>
+    <ul>
+      <li>The facts it read, the client each file belongs to, your corrections, and each document's text, so suggestions can be worked out again.</li>
+      <li>Your clients, the other names they go by, the folders you watch and the payments you matched by hand.</li>
+    </ul>
+    <p>All of it is in one database on your Mac, in <code>~/Library/Application Support/ClientVault/</code>.
+    Deleting that folder removes everything ClientVault knows.</p>
+    <p>An accountant export is a folder you choose, with a spreadsheet and copies of your files; it goes nowhere unless you send it.</p>
+    <p>The app's own log records counts and timings, not the words in your documents.</p>
+
+    <h2 id="download">This website and the download</h2>
+    <p>The beta is a file in a GitHub Release, so GitHub serves the download and sees the usual request details.
+    ClientVault itself does not check for updates or report that it was installed.</p>
+    <p>If you report a problem on <a class="link" href="https://github.com/akashdevkumar/capture-site/issues">GitHub</a>, what you write there is public, so please leave out real invoices and client names.</p>
+    <p>This site uses no analytics and no cookies.
+    It is hosted on GitHub Pages, and its fonts come from Google Fonts, so those services see the usual request details, such as your IP address.</p>
+
+    <h2>Questions</h2>
+    <p>Ask on <a class="link" href="https://github.com/akashdevkumar/capture-site/issues">GitHub</a>.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>ClientVault, for macOS 26 or later.</p>
+      <p><a href="index.html">Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>
