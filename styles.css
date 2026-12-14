@@ -46,11 +46,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--surface); color: var(--ink); font: 400 1rem/1.467 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.01em; }
+h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
 h2 { font-size: clamp(1.9rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.1; }
 h3 { font-size: 1.125rem; line-height: 1.25; }
 p { margin: 0; }
+p, li, dd, figcaption { text-wrap: pretty; }
 a { color: inherit; }
+::selection { background: var(--accent-muted); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 
 .container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
@@ -64,7 +66,8 @@ a { color: inherit; }
 .eyebrow--warm { background: var(--warm); color: var(--warm-ink); }
 
 /* Buttons: ink is the one main action; glass only over the painting. */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 15px 30px 14px; border: 1px solid transparent; border-radius: var(--radius-xl); font: 500 1rem/1 var(--font); letter-spacing: 0.03em; text-decoration: none; white-space: nowrap; transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 15px 30px 14px; border: 1px solid transparent; border-radius: var(--radius-xl); font: 500 1rem/1 var(--font); letter-spacing: 0.03em; text-decoration: none; white-space: nowrap; transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.12s var(--ease-out); }
+.btn:active { transform: translateY(1px) scale(0.99); }
 .btn--primary { background: var(--ink); color: #fff; }
 .btn--primary:hover { background: #2a2830; }
 .btn--glass { background: rgb(255 255 255 / 0.6); color: var(--ink); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7); -webkit-backdrop-filter: blur(48px); backdrop-filter: blur(48px); }
@@ -139,7 +142,7 @@ a { color: inherit; }
 .diff { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 16px; }
 .diff__side { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-2xl); padding: 26px; }
 .diff__side--before { display: flex; flex-direction: column; }
-.label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 16px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .label__meta { font-weight: 500; letter-spacing: 0; text-transform: none; }
 .typed { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; font-family: var(--mono); font-size: 0.875rem; }
 .diff__note { margin-top: auto; padding-top: 24px; color: var(--muted); font-size: 0.875rem; }
@@ -160,12 +163,11 @@ a { color: inherit; }
 
 /* Features: a list beside a painted frame. */
 .features { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-.features__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.features__list li { display: grid; grid-template-columns: 4px 1fr; gap: 18px; padding: 18px 20px; border-radius: var(--radius-lg); }
-.features__list li:first-child { background: var(--surface-card); border: 1px solid var(--border-subtle); }
+.features__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+/* Six equal items, each with a quiet lavender rule; none is styled as selected, because none can be. */
+.features__list li { display: grid; grid-template-columns: 4px 1fr; gap: 18px; padding: 14px 0; }
 .features__list p { margin-top: 4px; color: var(--muted); font-size: 0.9375rem; }
-.pill { width: 4px; border-radius: 4px; background: var(--border-subtle); }
-.features__list li:first-child .pill { background: var(--accent); }
+.pill { width: 4px; border-radius: 4px; background: var(--accent-muted); }
 
 /* Three modes, one row each: the name and its keys beside a real photo of the bar. */
 .modes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -188,8 +190,9 @@ a { color: inherit; }
 .shot figcaption { margin-top: 12px; color: var(--muted); font-size: 0.875rem; }
 
 /* Dashboard: the real window, then four short points. */
-.window { margin: 0; }
-.window img { width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: 0 24px 60px rgb(48 38 80 / 0.14), 0 4px 14px rgb(48 38 80 / 0.08); }
+/* The figure carries the edge and shadow, so on phones it can show the photo larger and cut its right side. */
+.window { margin: 0; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: 0 24px 60px rgb(48 38 80 / 0.14), 0 4px 14px rgb(48 38 80 / 0.08); }
+.window img { width: 100%; }
 .points { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.5vw, 32px); }
 .points p { margin-top: 6px; color: var(--muted); font-size: 0.9375rem; }
 
@@ -231,7 +234,7 @@ a { color: inherit; }
 .install li::marker { color: var(--muted); }
 
 /* Closing indigo band with the footer inside it. */
-.close { padding-top: var(--section); }
+/* No space of its own above: the last section's bottom padding already parts it from the page. */
 /* The hero's valley at night: the same painting darkened to indigo, with a few soft stars and warm horizon light. */
 .close__band { position: relative; overflow: hidden; isolation: isolate; background: var(--night-deep); color: #fff; border-radius: clamp(32px, 6vw, 80px) clamp(32px, 6vw, 80px) 0 0; padding: clamp(72px, 9vw, 120px) 0 40px; }
 .close__art { position: absolute; inset: 0; z-index: -2; }
@@ -248,6 +251,7 @@ a { color: inherit; }
   radial-gradient(1.5px 1.5px at 92% 10%, rgb(255 255 255 / 0.7) 50%, transparent 51%),
   radial-gradient(ellipse 60% 22% at 50% 62%, rgb(255 179 120 / 0.22), transparent 70%),
   linear-gradient(180deg, rgb(30 22 70 / 0.5) 0%, rgb(30 22 70 / 0.15) 45%, rgb(20 15 45 / 0.85) 100%); }
+.close__band ::selection { background: rgb(255 255 255 / 0.28); color: #fff; }
 .close__inner { text-align: center; }
 .close__inner h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); margin-bottom: 28px; }
 /* The footer on a plain page (privacy); inside the night band it switches to light text below. */
@@ -315,4 +319,9 @@ a { color: inherit; }
   .proof li { padding: 18px; }
   .shots, .points { grid-template-columns: 1fr; }
   .proof strong { font-size: 1.2rem; }
+  /* A 760 px bar or a 1280 px window shrunk to phone width cannot be read. Show each photo larger and let
+     its right side run off the edge of its card: the left holds what tells one from another. */
+  .mode { overflow: hidden; }
+  .mode img { width: 165%; max-width: none; }
+  .window img { width: 190%; max-width: none; }
 }
